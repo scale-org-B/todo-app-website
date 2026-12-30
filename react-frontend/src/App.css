@@ -1,0 +1,178 @@
+/* Arka plan (dalgalanan gradient) */
+body {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  background: linear-gradient(-45deg, #11998e, #38ef7d, #2575fc, #6a11cb);
+  background-size: 400% 400%;
+  animation: gradientFlow 12s ease infinite;
+}
+
+/* Gradient akış animasyonu */
+@keyframes gradientFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Ana kutu */
+.App {
+  max-width: 600px;
+  margin: 60px auto;
+  padding: 30px;
+  background: #fff;
+  border-radius: 24px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+  position: relative;
+  animation: fadeIn 1.2s ease;
+}
+
+/* Fade-in animasyonu */
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* Başlık */
+h1 {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 25px;
+  color: #222;
+}
+
+/* Kullanıcı seçici */
+.user-selector {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+}
+
+.user-selector select {
+  appearance: none;
+  padding: 10px 16px;
+  border-radius: 14px;
+  border: 1px solid #ddd;
+  font-weight: bold;
+  font-size: 0.95rem;
+  cursor: pointer;
+  background: #fff;
+  transition: 0.3s;
+}
+
+.user-selector select:hover {
+  box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+  transform: scale(1.05);
+}
+
+/* Input alanı */
+input {
+  flex: 1;
+  padding: 12px 15px;
+  border: 1px solid #ddd;
+  border-radius: 14px;
+  font-size: 0.95rem;
+  outline: none;
+  transition: 0.3s;
+}
+
+input:focus {
+  border-color: #6a11cb;
+  box-shadow: 0 0 8px rgba(106, 17, 203, 0.25);
+  transform: scale(1.03);
+}
+
+/* Butonlar */
+button {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  color: #fff;
+  background: linear-gradient(135deg, #6a11cb, #2575fc);
+  transition: 0.3s;
+  box-shadow: 0 5px 14px rgba(0,0,0,0.15);
+}
+
+button:hover {
+  transform: scale(1.08);
+  box-shadow: 0 8px 18px rgba(0,0,0,0.2);
+}
+
+/* Görev ekleme butonu mavi */
+.add-task-btn {
+  background: linear-gradient(135deg, #2575fc, #00c6ff);
+}
+
+/* Kullanıcı ekleme butonu turuncu */
+.add-user-btn {
+  background: linear-gradient(135deg, #ff9966, #ff5e62);
+}
+
+form {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+/* Todo listesi */
+.todo-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Kartlar */
+.todo-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fdfdfd;
+  padding: 14px 18px;
+  border-radius: 14px;
+  transition: 0.3s;
+  animation: popIn 0.5s ease;
+}
+
+/* Kart pop-in animasyonu */
+@keyframes popIn {
+  from { opacity: 0; transform: translateY(10px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.todo-item:hover {
+  background: #f7f9fc;
+  transform: scale(1.02);
+  box-shadow: 0 6px 14px rgba(0,0,0,0.08);
+}
+
+/* Checkbox */
+.todo-checkbox {
+  margin-right: 12px;
+  transform: scale(1.3);
+  cursor: pointer;
+}
+
+/* Başlık */
+.todo-title {
+  flex: 1;
+  text-align: left;
+  font-size: 1rem;
+}
+
+/* Silme butonu */
+.delete-button {
+  background: transparent;
+  border: none;
+  font-size: 1.3rem;
+  color: #ff4b5c;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.delete-button:hover {
+  transform: scale(1.3) rotate(10deg);
+  color: #ff6b7a;
+}
